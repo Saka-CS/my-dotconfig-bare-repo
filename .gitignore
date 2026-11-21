@@ -1,0 +1,30 @@
+# redlight
+#
+# The canonical copy of redlight is ~/Work/tries/redlight. Its source,
+# protocol XML, shaders, and installed artifacts are no longer tracked here;
+# these rules keep them from being re-added. The personal schedule
+# (.config/redlight/schedule.conf) is machine configuration and stays tracked.
+
+# The project itself, so an accidental "git add -A" cannot import it.
+/Work/tries/redlight/
+
+# Legacy source, protocol, README, shader, and hyprshade configuration.
+/.config/hypr/tools/
+/.config/hypr/shaders/
+/.config/hypr/hyprshade.toml
+
+# Development links created by "make link" into the project.
+/.local/bin/hypr-ctm-red
+/.local/bin/redlightctl
+/.local/bin/redlight-filter
+/.local/share/systemd/user/redlight-filter.service
+/.local/share/systemd/user/redlight-schedule.service
+/.local/share/systemd/user/redlight-schedule.timer
+
+# Unit enablement: the retired units and their enable links.
+/.config/systemd/user/redlight.service
+/.config/systemd/user/redlight.filter.service
+/.config/systemd/user/redlight.timer
+/.config/systemd/user/redlight-schedule.timer
+/.config/systemd/user/timers.target.wants/redlight-schedule.timer
+/.config/systemd/user/*.wants/redlight.*

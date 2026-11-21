@@ -31,7 +31,6 @@ hl.unbind("SUPER + SHIFT + P")
 o.bind("SUPER + SHIFT + P", "Super Productivity", "flatpak run com.super_productivity.SuperProductivity")
 
 o.bind("SUPER + R", "Invisible Red Light Filter Toggle", "redlightctl toggle")
-o.bind("SUPER + SHIFT + R", "Visible Red Light Filter Toggle", "hyprshade toggle red-channel")
 
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
