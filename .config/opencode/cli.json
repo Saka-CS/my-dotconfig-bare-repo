@@ -9,7 +9,7 @@
     "single": true
   },
   "session": {
-    "sidebar": "auto",
+    "sidebar": "hide",
     "scrollbar": false,
     "thinking": "hide",
     "markdown": "rendered"
@@ -17,7 +17,10 @@
   "animations": true,
   "tabs": {
     "enabled": true,
-    "scope": "cwd",
-    "indicators": "numbers"
+    "indicators": "numbers",
+    "scope": "cwd"
+  },
+  "keybinds": {
+    "session.aside": "<leader>r"
   }
 }
