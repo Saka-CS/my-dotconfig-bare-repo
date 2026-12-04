@@ -32,6 +32,7 @@
     "AT Translated Set 2 keyboard"
     "BY Tech Gaming Keyboard"
     "Fnatic Gear Fnatic Gear STREAK65 Keyboard"
+    "Logitech K400 Plus"
   )
   linux-continue-if-no-devs-found yes
   log-layer-changes no

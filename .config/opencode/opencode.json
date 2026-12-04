@@ -10,7 +10,7 @@
           "npx",
           "-y",
           "@playwright/mcp@latest",
-          "--headless",
+          // "--headless",
           "--isolated",
           "--browser",
           "chromium"
@@ -21,12 +21,6 @@
         "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--headless"],
         "disabled": true
       },
-      "discord": {
-        "type": "remote",
-        "url": "http://127.0.0.1:8085/mcp",
-        "oauth": false,
-        "disabled": true
-      }
     }
   }
 }
