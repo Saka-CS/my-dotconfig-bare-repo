@@ -104,3 +104,6 @@ delivery = "off"
 # No chime when background agents finish or need input
 [ui.sound]
 enabled = false
+
+[update]
+version_check = false

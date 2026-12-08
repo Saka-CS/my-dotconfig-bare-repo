@@ -33,3 +33,4 @@ hl.config({
 		non_shader_cm_interop = 1,
 	},
 })
+dofile(os.getenv("HOME") .. "/.config/hypr/chartlight.lua")
