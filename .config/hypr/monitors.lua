@@ -36,7 +36,7 @@
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
 -- hl.config({ misc = { vrr = 2 } })
 
--- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796618728.
+-- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796447769.
 local omarchy_gdk_scale = 1
 local omarchy_monitor_scale = 1
 
