@@ -28,3 +28,6 @@
 /.config/systemd/user/redlight-schedule.timer
 /.config/systemd/user/timers.target.wants/redlight-schedule.timer
 /.config/systemd/user/*.wants/redlight.*
+
+# Backups made by omarchy-refresh-chromium / omarchy refresh config
+/.config/chromium-flags.conf.bak.*
