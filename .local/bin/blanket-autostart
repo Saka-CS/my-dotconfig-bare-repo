@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Start Blanket hidden and make sure it is actually playing.
+# Background playback means a saved pause state would otherwise leave it silent.
+#
+# The preset is NOT in this repo: it lives in
+# ~/.var/app/com.rafaelmardojai.Blanket/config/glib-2.0/settings/keyfile.
+# On a fresh machine the default preset has every sound muted, so run this
+# once or the wrapper will just start a silent app:
+#
+#   P='com.rafaelmardojai.Blanket.preset:/com/rafaelmardojai/Blanket/e52f7134-cff9-463b-9f7d-3740d2cc1d57/'
+#   flatpak run --command=gsettings com.rafaelmardojai.Blanket set "$P" sounds-mute "{'rain': false}"
+#   flatpak run --command=gsettings com.rafaelmardojai.Blanket set "$P" sounds-volume "{'rain': 0.25}"
+#   flatpak run --command=gsettings com.rafaelmardojai.Blanket set com.rafaelmardojai.Blanket playing true
+#   flatpak run --command=gsettings com.rafaelmardojai.Blanket set com.rafaelmardojai.Blanket start-paused false
+set -u
+
+uwsm-app -- flatpak run com.rafaelmardojai.Blanket --hidden &
+
+for _ in $(seq 1 30); do
+  st=$(gdbus call --session \
+        --dest com.rafaelmardojai.Blanket \
+        --object-path /org/mpris/MediaPlayer2 \
+        --method org.freedesktop.DBus.Properties.Get \
+        org.mpris.MediaPlayer2.Player PlaybackStatus 2>/dev/null)
+  [[ $st == *Playing* ]] && exit 0
+
+  gdbus call --session \
+    --dest com.rafaelmardojai.Blanket \
+    --object-path /com/rafaelmardojai/Blanket \
+    --method org.gtk.Actions.Activate play "[]" "{}" >/dev/null 2>&1
+  sleep 1
+done
